@@ -1,6 +1,6 @@
 # TaskFlow API
 
-Repositório do projeto TaskFlow API.
+API REST para gerenciar projetos, tarefas e tags, feita com Laravel 12, MySQL e Docker.
 
 ## Estrutura
 
@@ -18,7 +18,12 @@ Repositório do projeto TaskFlow API.
 ## Subir projeto (Docker)
 
 ```bash
-docker compose up -d --build
+cp src/.env.example src/.env
+docker compose build
+docker compose run --rm --no-deps php composer install
+docker compose up -d
 docker compose exec php php artisan key:generate
 docker compose exec php php artisan migrate
 ```
+
+O `composer install` baixa as bibliotecas do PHP para a pasta `src/vendor`, que não fica no repositório.

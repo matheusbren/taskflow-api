@@ -20,10 +20,15 @@ API REST para gerenciamento de projetos, tarefas, tags e perfil de usuário, con
 No diretório raiz do repositório (onde está o [compose.yaml](../compose.yaml)):
 
 ```bash
-docker compose up -d --build
+cp src/.env.example src/.env
+docker compose build
+docker compose run --rm --no-deps php composer install
+docker compose up -d
 docker compose exec php php artisan key:generate
 docker compose exec php php artisan migrate
 ```
+
+O `composer install` baixa as bibliotecas do PHP para a pasta `src/vendor`, que não fica no repositório.
 
 API em: `http://localhost:8000/api`
 
@@ -31,10 +36,10 @@ API em: `http://localhost:8000/api`
 
 Este projeto pode rodar de duas formas, e o `DB_HOST` muda conforme o contexto:
 
-- Rodando comandos **dentro do container `php`**: usar `DB_HOST=mysql`.
+- Rodando comandos **dentro do container `php`**: usar `DB_HOST=mysql`, que já vem no `.env.example`.
 - Rodando comandos **no host (fora do container)**: usar `DB_HOST=127.0.0.1`.
 
-Arquivo: [.env](.env)
+Arquivo: `.env`, criado a partir do [.env.example](.env.example)
 
 ## Documentação da API
 
